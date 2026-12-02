@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://nordformprecision.example/sitemap.xml
+Sitemap: https://demo.momi7.cn/sitemap.xml

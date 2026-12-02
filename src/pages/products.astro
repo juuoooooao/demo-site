@@ -1,0 +1,372 @@
+---
+import { Image, getImage } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Container from "../components/Container.astro";
+import productTurned from "../assets/product-turned.jpg";
+import productHousings from "../assets/product-housings.jpg";
+import productSheet from "../assets/product-sheet.jpg";
+import productAssembly from "../assets/product-assembly.jpg";
+
+const heading =
+  "font-display text-[36px] font-semibold leading-[1.05] tracking-[-0.02em] md:text-[64px]";
+const cardTitle =
+  "mt-4 font-display text-[22px] font-semibold leading-[1.05] tracking-[-0.02em]";
+const buttonSolid =
+  "inline-block bg-ember px-4 py-3 font-display text-sm font-medium uppercase tracking-[0.14em] text-paper";
+
+const lines = [
+  {
+    id: "turned-parts",
+    title: "Turned parts",
+    image: productTurned,
+    alt: "Turned stainless shafts, aluminum bushings, and brass fittings on a gray table.",
+    intro:
+      "Turned work runs on 24 CNC turning centers and 14 Swiss-type lathes. Bar from Ø2 mm to Ø120 mm covers aluminum, stainless, and brass. A machined diameter holds ±0.005 mm. Lots start at 50 pieces and stop at 20,000. Put the alloy and the finish on the drawing. A thread, a groove, or a diameter tighter than ±0.005 mm is called out on the quote before a price goes out.",
+    parts: [
+      {
+        name: "Step shaft",
+        material: "303 stainless",
+        tolerance: "±0.005 mm on diameters",
+        surface: "Passivate",
+        moq: "50 pieces",
+      },
+      {
+        name: "Plain bushing",
+        material: "6061 aluminum",
+        tolerance: "±0.005 mm on the bore",
+        surface: "Bead blast",
+        moq: "50 pieces",
+      },
+      {
+        name: "Hex fitting",
+        material: "CW614N brass",
+        tolerance: "±0.005 mm on turned faces",
+        surface: "Bare",
+        moq: "50 pieces",
+      },
+    ],
+  },
+  {
+    id: "milled-housings",
+    title: "Milled housings",
+    image: productHousings,
+    alt: "Two milled aluminum housings with bored bores and bolt holes.",
+    intro:
+      "Housings run on 3-axis and 5-axis mills. The window we quote is 10 mm to 500 mm in aluminum or steel. Bores, dowel holes, and sealing faces hold ±0.005 mm when the datum scheme is on the drawing. A feature tighter than that is flagged on the quote, not after the order. First-article samples ship with a CMM report. The machine travel is larger than this window. A part outside it is priced on its own route.",
+    parts: [
+      {
+        name: "Sensor housing",
+        material: "6061 aluminum",
+        tolerance: "±0.005 mm on the bore and face",
+        surface: "Clear anodize",
+        moq: "50 pieces",
+      },
+      {
+        name: "Manifold block",
+        material: "6082 aluminum",
+        tolerance: "±0.005 mm on port positions",
+        surface: "Bead blast",
+        moq: "50 pieces",
+      },
+      {
+        name: "Gear cover",
+        material: "Carbon steel",
+        tolerance: "±0.005 mm on the mounting face",
+        surface: "Black oxide",
+        moq: "50 pieces",
+      },
+    ],
+  },
+  {
+    id: "formed-sheet",
+    title: "Formed sheet parts",
+    image: productSheet,
+    alt: "Laser-cut and bent bare steel brackets on a gray surface.",
+    intro:
+      "Sheet is laser-cut, punched, and bent in one plant. Thickness runs from 0.5 mm to 6 mm in steel, stainless, and aluminum. A formed bend holds ±0.1 mm. Holes that must match a machined datum are finished on a mill when the drawing asks for it. Two turret punches sit with the lasers for repeat hole patterns. Sheet lots start at 100 pieces, because the brake setup is shared across a family of parts.",
+    parts: [
+      {
+        name: "Mounting bracket",
+        material: "Mild steel, 2 mm",
+        tolerance: "±0.1 mm on bend positions",
+        surface: "Zinc plate",
+        moq: "100 pieces",
+      },
+      {
+        name: "Corner guard",
+        material: "304 stainless, 1.5 mm",
+        tolerance: "±0.1 mm on the profile",
+        surface: "Bead blast",
+        moq: "100 pieces",
+      },
+      {
+        name: "Cover panel",
+        material: "5052 aluminum, 1.2 mm",
+        tolerance: "±0.1 mm on the profile",
+        surface: "Anodize",
+        moq: "100 pieces",
+      },
+    ],
+  },
+  {
+    id: "assemblies",
+    title: "Mechanical assemblies",
+    image: productAssembly,
+    alt: "A machined aluminum subassembly with steel pins and threaded inserts.",
+    intro:
+      "Assemblies combine machined parts, threaded inserts, pins, and listed hardware. The envelope is 20 mm to 400 mm. Inserts are pressed and checked before the lot ships. A datum that has to survive assembly is measured on the finished unit, not only on the loose parts. The quote lists the hardware, so the unit price includes it. One lot number covers the body and the pieces pressed into it.",
+    parts: [
+      {
+        name: "Pin block",
+        material: "6061 body, steel pins",
+        tolerance: "±0.005 mm on pin positions",
+        surface: "Anodize on the body",
+        moq: "50 pieces",
+      },
+      {
+        name: "Insert plate",
+        material: "6061 aluminum, steel inserts",
+        tolerance: "±0.005 mm on the hole pattern",
+        surface: "Bare",
+        moq: "50 pieces",
+      },
+      {
+        name: "Stacked manifold",
+        material: "6082 aluminum, steel fasteners",
+        tolerance: "±0.005 mm on the seal face",
+        surface: "Anodize",
+        moq: "50 pieces",
+      },
+    ],
+  },
+];
+
+const specRows = [
+  ["6061 and 6082 aluminum", "Ø2–120 mm turned; 10–500 mm milled", "±0.005 mm on machined features", "Anodize, bead blast, or bare", "15 days new; 10 days repeat"],
+  ["303 and 304 stainless", "Ø2–120 mm turned", "±0.005 mm on machined features", "Passivate, bead blast, or bare", "15 days new; 10 days repeat"],
+  ["CW614N brass", "Ø2–120 mm turned", "±0.005 mm on machined features", "Bare", "15 days new; 10 days repeat"],
+  ["Carbon steel", "10–500 mm milled", "±0.005 mm on machined features", "Black oxide, zinc, or bare", "15 days new; 10 days repeat"],
+  ["Steel, 304 stainless, and 5052 aluminum sheet", "0.5–6 mm", "±0.1 mm on formed bends", "Zinc, bead blast, anodize, or bare", "15 days new; 10 days repeat"],
+  ["Mixed assemblies", "20–400 mm", "±0.005 mm on assembly datums", "Finish of the parent parts", "15 days new; 10 days repeat"],
+];
+
+const specFields = [
+  ["Material", "material"],
+  ["Tolerance", "tolerance"],
+  ["Surface treatment", "surface"],
+  ["Minimum order", "moq"],
+] as const;
+
+const origin = Astro.site ?? new URL("https://nordformprecision.example");
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+const homeUrl = new URL("/", origin).href;
+const contactUrl = new URL("/contact", origin).href;
+
+const lineImages = Object.fromEntries(
+  await Promise.all(
+    lines.map(async (line) => {
+      const image = await getImage({
+        src: line.image,
+        format: "webp",
+        widths: [480, 800, 1200, 1600],
+        layout: "constrained",
+        fit: "cover",
+        position: "center",
+      });
+      const variant = image.srcSet.values.find((item) => item.descriptor === "1200w");
+      return [line.id, new URL(variant?.url ?? image.src, origin).href];
+    }),
+  ),
+);
+
+const skuFor = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const productNodes = lines.flatMap((line) =>
+  line.parts.map((part) => {
+    const sku = skuFor(part.name);
+    const minimum = Number.parseInt(part.moq, 10);
+
+    return {
+      "@type": "Product",
+      "@id": `${pageUrl}#${sku}`,
+      name: part.name,
+      description: `${part.name}. ${part.material}. ${part.tolerance}. ${part.surface}. Minimum order ${part.moq}.`,
+      image: lineImages[line.id],
+      sku,
+      category: line.title,
+      material: part.material,
+      countryOfOrigin: "SE",
+      url: `${pageUrl}#${line.id}`,
+      brand: {
+        "@type": "Brand",
+        name: "NORDFORM PRECISION",
+      },
+      manufacturer: {
+        "@type": "Organization",
+        name: "NORDFORM PRECISION",
+        url: homeUrl,
+      },
+      additionalProperty: [
+        { "@type": "PropertyValue", name: "Tolerance", value: part.tolerance },
+        { "@type": "PropertyValue", name: "Surface treatment", value: part.surface },
+        { "@type": "PropertyValue", name: "Minimum order", value: part.moq },
+      ],
+      offers: {
+        "@type": "Offer",
+        url: contactUrl,
+        availability: "https://schema.org/MadeToOrder",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          description: "Unit price is quoted from the drawing within 48 hours.",
+        },
+        eligibleQuantity: {
+          "@type": "QuantitativeValue",
+          minValue: minimum,
+          unitText: "piece",
+        },
+      },
+    };
+  }),
+);
+
+const productGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ItemList",
+      name: "Products",
+      numberOfItems: productNodes.length,
+      itemListElement: productNodes.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: { "@id": product["@id"] },
+      })),
+    },
+    ...productNodes,
+  ],
+};
+---
+
+<Layout
+  title="Products — NORDFORM PRECISION"
+  description="Turned parts, milled housings, formed sheet, and assemblies. Machined features hold ±0.005 mm. New parts ship in 15 production days."
+  jsonLd={productGraph}
+>
+  <Section class="border-b border-line">
+    <Container>
+      <h1 class={heading}>Products</h1>
+      <p class="mt-6">
+        Turned parts, milled housings, formed sheet, and mechanical assemblies are the lines we run every week, and the quote states the tolerance we will hold and the ship week.
+      </p>
+      <nav class="mt-10" aria-label="Product categories">
+        <ul class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
+          {
+            lines.map((line) => (
+              <li>
+                <a href={`#${line.id}`} class="font-display text-sm font-medium uppercase tracking-[0.14em] text-ink">
+                  {line.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </Container>
+  </Section>
+
+  {
+    lines.map((line, lineIndex) => (
+      <Section id={line.id} class="scroll-mt-6 reveal border-b border-line">
+        <Container>
+          <h2 class={heading}>{line.title}</h2>
+          <p class="mt-6">{line.intro}</p>
+          <ul class="mt-12 grid gap-y-16 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
+            {line.parts.map((part, partIndex) => {
+              const inFirstScreen = lineIndex === 0;
+              return (
+              <li>
+                <Image
+                  src={line.image}
+                  alt={line.alt}
+                  widths={[480, 800, 1200, 1600]}
+                  sizes="(min-width: 1024px) 30vw, 100vw"
+                  format="webp"
+                  loading={inFirstScreen ? "eager" : "lazy"}
+                  fetchpriority={inFirstScreen && partIndex === 0 ? "high" : "auto"}
+                  decoding={inFirstScreen && partIndex === 0 ? "sync" : "async"}
+                  priority={inFirstScreen && partIndex === 0}
+                  class="block h-auto w-full"
+                />
+                <h3 class={cardTitle}>{part.name}</h3>
+                <dl class="mt-4">
+                  {specFields.map(([label, key]) => (
+                    <div class="border-t border-line py-3 sm:grid sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-x-4 sm:py-2">
+                      <dt class="text-steel">{label}</dt>
+                      <dd class="mt-1 sm:mt-0">{part[key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </Section>
+    ))
+  }
+
+  <Section class="reveal border-b border-line">
+    <Container>
+      <h2 class={heading}>Specification window</h2>
+      <p class="mt-6">
+        The table is the window we quote inside. It is not a catalog maximum. A size or a finish outside a row is still
+        priced, and the quote names the process that can hold it. Lead time starts when you approve the drawing. New
+        parts ship in 15 production days. A released repeat order ships in 10. Anodize, zinc, and black oxide thickness
+        is stated on the quote. Stainless can be passivated when the drawing asks for it.
+      </p>
+      <div class="mt-12 overflow-x-auto">
+        <table class="w-full min-w-[760px] border-collapse text-left">
+          <caption class="sr-only">
+            Material, size range, tolerance, surface treatment, and lead time for the six quoting windows
+          </caption>
+          <thead>
+            <tr class="border-b border-line">
+              <th scope="col" class="py-3 pr-6 font-display text-sm font-medium uppercase tracking-[0.14em]">Material</th>
+              <th scope="col" class="py-3 pr-6 font-display text-sm font-medium uppercase tracking-[0.14em]">Size range</th>
+              <th scope="col" class="py-3 pr-6 font-display text-sm font-medium uppercase tracking-[0.14em]">Tolerance</th>
+              <th scope="col" class="py-3 pr-6 font-display text-sm font-medium uppercase tracking-[0.14em]">Surface treatment</th>
+              <th scope="col" class="py-3 font-display text-sm font-medium uppercase tracking-[0.14em]">Lead time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              specRows.map((row) => (
+                <tr class="border-b border-line align-top">
+                  {row.map((cell) => (
+                    <td class="py-4 pr-6 last:pr-0">{cell}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </Container>
+  </Section>
+
+  <Section class="reveal">
+    <Container>
+      <h2 class={heading}>Send the drawing.</h2>
+      <p class="mt-6">
+        Include a STEP file, a PDF, and the yearly quantity. The quote names the row above, the tolerance we will hold,
+        and the ship week. If a datum or a finish is missing, we ask before we price.
+      </p>
+      <a href="/contact" class:list={[buttonSolid, "mt-8"]}>Request a quote</a>
+    </Container>
+  </Section>
+</Layout>

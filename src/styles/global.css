@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Adjusted to the webfont's advance and vertical metrics so swap does not reflow. */
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  src: local("Arial");
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 66.42%;
+  ascent-override: 150.55%;
+  descent-override: 30.11%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  src: local("Arial");
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 79.14%;
+  ascent-override: 126.36%;
+  descent-override: 25.27%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Segoe UI"), local("Arial");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 94.71%;
+  ascent-override: 108.12%;
+  descent-override: 42.23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
+  --font-sans: "Source Sans 3", "Source Sans 3 Fallback", "Segoe UI", sans-serif;
+
+  --color-ink: #171a1d;
+  --color-paper: #f3f4f6;
+  --color-steel: #3f4d57;
+  --color-ember: #8f3418;
+  --color-line: #d5d8dc;
+
+  --text-base: 17px;
+  --text-base--line-height: 1.6;
+
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+  --radius-4xl: 4px;
+
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  p {
+    max-width: 68ch;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: fade-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 20%;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (width < 48rem) {
+  #site-nav {
+    display: none;
+  }
+
+  #site-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    width: 100%;
+    padding-top: 1.5rem;
+  }
+}
+
+[data-nav-toggle] .icon-close {
+  display: none;
+}
+
+[data-nav-toggle][aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+[data-nav-toggle][aria-expanded="true"] .icon-close {
+  display: block;
+}

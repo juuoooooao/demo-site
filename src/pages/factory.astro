@@ -1,0 +1,227 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Container from "../components/Container.astro";
+import factoryFloor from "../assets/factory-floor.jpg";
+
+const heading =
+  "font-display text-[36px] font-semibold leading-[1.05] tracking-[-0.02em] md:text-[64px]";
+const subhead = "font-display text-[22px] font-semibold leading-[1.05] tracking-[-0.02em]";
+
+const stats = [
+  { value: "120", label: "CNC machines" },
+  { value: "2", label: "Shifts per day" },
+  { value: "20,000", label: "Maximum lot size" },
+  { value: "15 days", label: "New-part lead time" },
+];
+
+const machines = [
+  ["3-axis vertical machining center", "VMC-850", "40", "850 × 500 × 540 mm"],
+  ["3-axis vertical machining center", "VMC-1100", "22", "1,100 × 600 × 600 mm"],
+  ["5-axis machining center", "UMC-500", "12", "Ø500 mm envelope"],
+  ["Horizontal machining center", "HMC-630", "8", "630 mm pallet"],
+  ["CNC turning center", "NL-250", "24", "Ø250 × 520 mm"],
+  ["Swiss-type lathe", "SL-20", "14", "Ø2–20 mm bar"],
+  ["Fiber laser", "FL-3015", "3", "3,000 × 1,500 mm, 0.5–6 mm sheet"],
+  ["Press brake", "PB-110", "4", "3,100 mm beam, 0.5–6 mm sheet"],
+];
+
+const checks = [
+  {
+    n: "01",
+    title: "Incoming metal",
+    lines: [
+      "The certificate is matched to the alloy on the drawing, and the heat number is logged before any bar or sheet is cut.",
+      "A mismatch stops the job, and we do not swap alloys to hold a ship date.",
+    ],
+  },
+  {
+    n: "02",
+    title: "First article",
+    lines: [
+      "The first piece is measured on a CMM before the lot runs, and that report ships with the samples.",
+      "You approve the marked drawing before the rest is cut, and a failed datum is corrected in the program.",
+    ],
+  },
+  {
+    n: "03",
+    title: "In-process checks",
+    lines: [
+      "The operator measures the controlling features at a set count, and the tool is changed before a size drifts out.",
+      "The count is tighter on a ±0.005 mm bore than on a formed bend, and it is written on the job sheet.",
+    ],
+  },
+  {
+    n: "04",
+    title: "Lot inspection",
+    lines: [
+      "Lots over 500 pieces include a lot report, and smaller lots ship with the first-article record plus the in-process checks.",
+      "On an assembly, sealing faces and pin positions are measured on the finished unit.",
+    ],
+  },
+  {
+    n: "05",
+    title: "Release",
+    lines: [
+      "RoHS declarations and material certificates are packed with the parts.",
+      "The ship week on the quote is the week this step clears, not the week the last chip was cut.",
+    ],
+  },
+];
+
+const certificates = [
+  {
+    name: "ISO 9001",
+    scope: "Covers machining, sheet metal, finishing, and assembly, from drawing review through shipment.",
+  },
+  {
+    name: "IATF 16949",
+    scope: "Covers automotive parts, including first-article records, lot traceability, and the control plan on a repeat order.",
+  },
+  {
+    name: "ISO 14001",
+    scope: "Covers coolant, metal scrap, and waste from anodize, zinc, and black oxide at the three plants.",
+  },
+];
+---
+
+<Layout
+  title="Factory — NORDFORM PRECISION"
+  description="Three plants, 120 CNC machines on two shifts, and a five-step inspection from incoming metal to release. New parts ship in 15 production days."
+>
+  <Section class="border-b border-line">
+    <Container>
+      <div class="grid items-start gap-12 lg:grid-cols-2">
+        <div>
+          <h1 class={heading}>Factory</h1>
+          <p class="mt-6">
+            Machining, sheet metal, and assembly sit in three plants. 120 CNC machines share one tool library. A process
+            engineer reads the drawing before a price goes out. The figures on this page are the capacity we schedule
+            against. They are not a peak from a single week.
+          </p>
+          <p class="mt-6">
+            Both shifts use the same programs and the same tools, so a released repeat part does not wait on a setup
+            built from scratch. A feature tighter than ±0.005 mm is flagged on the quote, before the order is taken.
+          </p>
+        </div>
+        <Image
+          src={factoryFloor}
+          alt="A row of gray CNC machining centers on a concrete plant floor."
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          priority
+          class="block h-auto w-full"
+        />
+      </div>
+    </Container>
+  </Section>
+
+  <Section class="reveal border-b border-line">
+    <Container>
+      <h2 class={heading}>Capacity</h2>
+      <ul class="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          stats.map((item) => (
+            <li>
+              <p class="whitespace-nowrap font-mono text-[40px] leading-none text-ember lg:text-[48px]">{item.value}</p>
+              <p class="mt-3">{item.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-12">
+        The 120 machines are 82 machining centers and 38 lathes. Lots of machined parts run from 50 pieces to 20,000.
+        Formed sheet starts at 100 pieces. New parts ship in 15 production days after you approve the drawing. A
+        released repeat order ships in 10. Quote turnaround stays at 48 hours, and that clock starts when the STEP file
+        and the PDF are both in.
+      </p>
+    </Container>
+  </Section>
+
+  <Section class="reveal border-b border-line">
+    <Container>
+      <h2 class={heading}>Equipment</h2>
+      <p class="mt-6">
+        The list is the equipment that does the quoted work. Counts for the machining centers and the lathes add up to
+        the 120 CNC machines. The turning centers swing to Ø250 mm. The window we quote every week for turned parts is
+        still Ø2–120 mm, and a larger diameter is priced on its own route. Lasers and press brakes sit outside the CNC
+        count. Two turret punches, not in the table, cut repeat hole patterns in sheet up to 6 mm.
+      </p>
+      <div class="mt-12 overflow-x-auto">
+        <table class="w-full min-w-[680px] border-collapse text-left">
+          <caption class="sr-only">Equipment name, model, quantity, and working range</caption>
+          <thead>
+            <tr class="border-b border-line">
+              <th scope="col" class="py-3 pr-6 font-display text-sm font-medium uppercase tracking-[0.14em]">Equipment</th>
+              <th scope="col" class="py-3 pr-6 font-display text-sm font-medium uppercase tracking-[0.14em]">Model</th>
+              <th scope="col" class="py-3 pr-6 font-display text-sm font-medium uppercase tracking-[0.14em]">Quantity</th>
+              <th scope="col" class="py-3 font-display text-sm font-medium uppercase tracking-[0.14em]">Working range</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              machines.map((row) => (
+                <tr class="border-b border-line align-top">
+                  {row.map((cell, index) => (
+                    <td class:list={["py-4 pr-6 last:pr-0", index === 2 && "font-mono"]}>{cell}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </Container>
+  </Section>
+
+  <Section class="reveal border-b border-line">
+    <Container>
+      <h2 class={heading}>Inspection</h2>
+      <p class="mt-6">
+        Inspection follows the part from incoming metal to the box. The five steps are the same on a 50-piece first run
+        and on a 20,000-piece release. Four CMMs measure the first article. The record stays with the lot, and it is the
+        record that ships with the parts.
+      </p>
+      <ol class="mt-12 border-b border-line">
+        {
+          checks.map((step) => (
+            <li class="grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-x-6 border-t border-line py-8 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-x-10">
+              <p class="font-mono text-[40px] leading-none text-ember lg:text-[64px]">{step.n}</p>
+              <div>
+                <h3 class={subhead}>{step.title}</h3>
+                {step.lines.map((line) => (
+                  <p class="mt-3">{line}</p>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <Section class="reveal">
+    <Container>
+      <h2 class={heading}>Certifications</h2>
+      <p class="mt-6">
+        Three certificates cover the plants. The line under each name is the scope an auditor walks, and the scope you
+        can ask for with the quote. RoHS declarations are documents packed with the parts. They are not a fourth
+        certificate. Copies of the certificates go out with the first quote on request.
+      </p>
+      <ul class="mt-12 border-b border-line">
+        {
+          certificates.map((item) => (
+            <li class="border-t border-line py-8">
+              <h3 class={subhead}>{item.name}</h3>
+              <p class="mt-3">{item.scope}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </Section>
+</Layout>

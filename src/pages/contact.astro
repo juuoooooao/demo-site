@@ -1,0 +1,233 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Container from "../components/Container.astro";
+
+const heading =
+  "font-display text-[36px] font-semibold leading-[1.05] tracking-[-0.02em] md:text-[64px]";
+const subhead = "font-display text-[22px] font-semibold leading-[1.05] tracking-[-0.02em]";
+const labelClass = "font-display text-sm font-medium uppercase tracking-[0.14em]";
+const fieldClass = "mt-2 w-full border border-line bg-paper px-3 py-3 font-sans text-base text-ink";
+
+const fields = [
+  { id: "name", label: "Name", type: "text", auto: "name" },
+  { id: "company", label: "Company", type: "text", auto: "organization" },
+  { id: "email", label: "Email", type: "email", auto: "email" },
+];
+---
+
+<Layout
+  title="Contact — NORDFORM PRECISION"
+  description="Send a STEP file, a PDF, and the yearly quantity. We reply within one business day. Urgent RFQs: call 08:00–18:00 CET."
+>
+  <Section class="border-b border-line">
+    <Container>
+      <h1 class={heading}>Contact</h1>
+      <p class="mt-6">
+        Send a STEP file, a PDF, and the yearly quantity. A person replies within one business day. The priced quote
+        comes back within 48 hours and names the process route, the tolerance we will hold, and the ship week. If a
+        datum or a finish is missing, we ask before we price.
+      </p>
+      <p class="mt-6">
+        Put the alloy, the annual quantity, and the tolerance block in the message. A drawing file is optional. PDF and
+        STEP are the files we read first, and a zip of both is fine. We can start from a PDF alone when the model is
+        not ready, and we will mark any dimension that had to be assumed.
+      </p>
+      <p class="mt-6">
+        After you approve the drawing, a new part ships in 15 production days. A released repeat order ships in 10.
+        First-article samples include a CMM report. Lots over 500 pieces include a lot report. RoHS declarations and
+        material certificates leave with the parts. The form checks the fields in the browser. It does not transmit
+        them.
+      </p>
+    </Container>
+  </Section>
+
+  <Section class="reveal border-b border-line">
+    <Container>
+      <div class="grid items-start gap-16 lg:grid-cols-2">
+        <form id="quote-form" method="post" action="#quote-form" novalidate data-quote-form>
+          <h2 class={subhead}>Quote request</h2>
+          <p class="mt-4">Name, company, email, and message are required. The drawing file is not.</p>
+          <div class="mt-8 space-y-6">
+            {
+              fields.map((field) => (
+                <div>
+                  <label for={field.id} class={labelClass}>
+                    {field.label}
+                  </label>
+                  <input
+                    id={field.id}
+                    name={field.id}
+                    type={field.type}
+                    autocomplete={field.auto}
+                    required
+                    aria-describedby={`${field.id}-error`}
+                    class={fieldClass}
+                  />
+                  <p id={`${field.id}-error`} class="mt-2 text-ember" data-error-for={field.id} hidden></p>
+                </div>
+              ))
+            }
+            <div>
+              <label for="message" class={labelClass}>Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                required
+                aria-describedby="message-error"
+                class:list={[fieldClass, "resize-y"]}
+              ></textarea>
+              <p id="message-error" class="mt-2 text-ember" data-error-for="message" hidden></p>
+            </div>
+            <div>
+              <label for="drawing" class={labelClass}>Drawing file, optional</label>
+              <input
+                id="drawing"
+                name="drawing"
+                type="file"
+                accept=".pdf,.step,.stp,.iges,.igs,.dxf,.zip,.jpg,.jpeg,.png,.tif,.tiff,application/pdf"
+                aria-describedby="drawing-hint drawing-error"
+                class:list={[fieldClass, "file:mr-4 file:border-0 file:bg-transparent file:font-display file:text-sm file:font-medium file:uppercase file:tracking-[0.14em] file:text-ink"]}
+              />
+              <p id="drawing-hint" class="mt-2">PDF, STEP, IGES, DXF, ZIP, or an image. 20 MB maximum.</p>
+              <p id="drawing-error" class="mt-2 text-ember" data-error-for="drawing" hidden></p>
+            </div>
+          </div>
+          <button
+            type="submit"
+            class="mt-8 bg-ember px-4 py-3 font-display text-sm font-medium uppercase tracking-[0.14em] text-paper"
+          >
+            Request a quote
+          </button>
+          <p id="quote-status" class="mt-6" role="status" tabindex="-1" hidden></p>
+        </form>
+
+        <div>
+          <h2 class={subhead}>Quoting desk</h2>
+          <div class="mt-8">
+            <h3 class={labelClass}>Email</h3>
+            <p class="mt-3">
+              <a href="mailto:quote@nordformprecision.example">quote@nordformprecision.example</a>
+            </p>
+            <p class="mt-3">
+              The quoting desk reads this address. Put the part number and the revision in the subject so the file
+              lands on the open job, not in a general inbox.
+            </p>
+          </div>
+          <div class="mt-10">
+            <h3 class={labelClass}>Phone</h3>
+            <p class="mt-3">
+              <a href="tel:+46315550190">+46 31 555 0190</a>
+            </p>
+            <p class="mt-3">
+              Calls reach the quoting desk, not a switchboard. Have the drawing number ready. A voicemail is not a
+              complete RFQ, because we still need the file and the yearly quantity.
+            </p>
+          </div>
+          <div class="mt-10">
+            <h3 class={labelClass}>Office</h3>
+            <address class="mt-3 not-italic">
+              <p>Nordform Precision</p>
+              <p>Industrivägen 8</p>
+              <p>417 01 Gothenburg</p>
+              <p>Sweden</p>
+            </address>
+            <p class="mt-3">
+              This is the quoting office. The three plants ship from the same city. A visit is by appointment, and the
+              person who priced the part can walk the cell that will run it.
+            </p>
+          </div>
+          <div class="mt-10">
+            <h3 class={labelClass}>Time</h3>
+            <p class="mt-3">
+              The quoting desk works on Central European Time. From late March to late October the local clock is
+              Central European Summer Time, one hour ahead. A note that arrives after 18:00 CET is opened the next
+              business morning.
+            </p>
+          </div>
+          <p class="mt-10">We reply within one business day.</p>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <Section class="reveal">
+    <Container>
+      <p>For urgent RFQs, call between 08:00–18:00 CET.</p>
+    </Container>
+  </Section>
+</Layout>
+
+<script>
+  const form = document.querySelector("[data-quote-form]");
+
+  if (form instanceof HTMLFormElement) {
+    const status = form.querySelector("#quote-status");
+    const allowed = new Set(["pdf", "step", "stp", "iges", "igs", "dxf", "zip", "jpg", "jpeg", "png", "tif", "tiff"]);
+    const maxBytes = 20 * 1024 * 1024;
+
+    const messageFor = (id: string, value: string, files: FileList | null) => {
+      const text = value.trim();
+
+      if (id === "email") {
+        if (text === "") return "Enter an email address.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return "Enter an email address with a domain.";
+        return "";
+      }
+
+      if (id === "drawing") {
+        const file = files?.item(0);
+        if (!file) return "";
+        const extension = file.name.includes(".") ? file.name.split(".").pop()?.toLowerCase() ?? "" : "";
+        if (!allowed.has(extension)) return "Use a PDF, STEP, IGES, DXF, ZIP, or image file.";
+        if (file.size > maxBytes) return "The file is larger than 20 MB.";
+        return "";
+      }
+
+      if (text === "") {
+        if (id === "name") return "Enter your name.";
+        if (id === "company") return "Enter the company name.";
+        return "Enter the alloy, the quantity, and the question.";
+      }
+
+      return "";
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const ids = ["name", "company", "email", "message", "drawing"];
+      let firstInvalid: HTMLElement | null = null;
+
+      ids.forEach((id) => {
+        const field = form.querySelector(`#${id}`);
+        const error = form.querySelector(`[data-error-for="${id}"]`);
+        if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) || !(error instanceof HTMLElement)) {
+          return;
+        }
+
+        const problem = messageFor(id, field.value, field instanceof HTMLInputElement ? field.files : null);
+        error.textContent = problem;
+        error.hidden = problem === "";
+        field.setAttribute("aria-invalid", problem === "" ? "false" : "true");
+
+        if (problem !== "" && firstInvalid === null) firstInvalid = field;
+      });
+
+      if (!(status instanceof HTMLElement)) return;
+
+      if (firstInvalid) {
+        status.hidden = true;
+        status.textContent = "";
+        firstInvalid.focus();
+        return;
+      }
+
+      status.hidden = false;
+      status.textContent =
+        "The fields check out. This page does not send the form. Email the drawing to quote@nordformprecision.example for a reply within one business day.";
+      status.focus();
+    });
+  }
+</script>

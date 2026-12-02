@@ -1,0 +1,169 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Container from "../components/Container.astro";
+import productHousings from "../assets/product-housings.jpg";
+import productSheet from "../assets/product-sheet.jpg";
+import productAssembly from "../assets/product-assembly.jpg";
+
+const heading =
+  "font-display text-[36px] font-semibold leading-[1.05] tracking-[-0.02em] md:text-[64px]";
+const subhead = "font-display text-[22px] font-semibold leading-[1.05] tracking-[-0.02em]";
+const buttonSolid =
+  "inline-block bg-ember px-4 py-3 font-display text-sm font-medium uppercase tracking-[0.14em] text-paper";
+
+const cases = [
+  {
+    title: "Sensor housing",
+    who: "A German automotive tier-2 supplier",
+    image: productHousings,
+    alt: "Two milled aluminum housings with bored bores and bolt holes.",
+    industry: [
+      "The part is an aluminum housing for a wheel-speed sensor, supplied to a German automotive tier-2 supplier.",
+      "Yearly volume is a few thousand pieces, released monthly against a blanket order.",
+      "The print sits under IATF 16949, so the first article and the lot record ship with the parts.",
+    ],
+    challenge: [
+      "The bore and the sealing face drifted between batches at the previous source, and incoming scrap sat at 4%.",
+      "The datum scheme was clear, but the fixture let the part move when the bore was finished.",
+      "A flatness call of 0.02 mm failed often enough that the line stopped to sort.",
+    ],
+    did: [
+      "We cut the bore and the face in one 5-axis clamping, so the datum does not depend on a second setup.",
+      "The first piece goes to the CMM, and the lot waits for that report.",
+      "Clear anodize thickness is on the quote, and a coupon from the same rack is measured with the parts.",
+    ],
+    result: [
+      "Scrap on this housing fell from 4% to 1.2% across the first four released lots.",
+      "Flatness failures, most of the old scrap, fell to two pieces in 1,800.",
+      "The repeat order now ships in 10 production days.",
+    ],
+  },
+  {
+    title: "Wash-down guards",
+    who: "A French food-equipment builder",
+    image: productSheet,
+    alt: "Laser-cut and bent bare steel brackets on a gray surface.",
+    industry: [
+      "A French food-equipment builder buys a family of stainless guards for a wash-down conveyor.",
+      "The parts are 304 sheet, 1.5 mm thick, with slotted holes and two bends.",
+      "Eight guards have to match when the frame is bolted together.",
+    ],
+    challenge: [
+      "The previous route cut the blank in one shop and bent it in another, and the slots moved after forming.",
+      "Fit-up at the frame took extra time.",
+      "About 6% of the guards were reworked or scrapped for slot position, and the dock date sat six weeks out.",
+    ],
+    did: [
+      "We cut and bend the family in one plant, on one laser and one brake program.",
+      "Slot position is checked after the second bend, not on the flat.",
+      "A master guard stays at the cell, and the quote states a bead blast with the grain direction.",
+    ],
+    result: [
+      "Rework and scrap on the family fell from 6% to 1.4%.",
+      "Slot position held inside ±0.1 mm on the last lot of 640 pieces.",
+      "Time from order to dock went from six weeks to 14 production days.",
+    ],
+  },
+  {
+    title: "Pin-block assembly",
+    who: "A Swedish laboratory-instrument maker",
+    image: productAssembly,
+    alt: "A machined aluminum subassembly with steel pins and threaded inserts.",
+    industry: [
+      "A Swedish laboratory-instrument maker buys a pin-block assembly for a sample stage.",
+      "The unit is a 6061 body, two steel pins, and four threaded inserts, inside an 80 mm envelope.",
+      "Demand is about 4,000 units a year, released in lots of 200.",
+    ],
+    challenge: [
+      "Pins were pressed in a second shop, and the position drifted enough to jam the stage.",
+      "Incoming inspection rejected 3.1% of assemblies for pin position.",
+      "Another 1.4% failed because an insert sat proud of the face, and no single lot number tied the body to the hardware.",
+    ],
+    did: [
+      "We machine the body, press the pins, and fit the inserts in one plant.",
+      "Pin position is measured on the finished unit against the drawing datums.",
+      "Insert height is gauged before packing, and one lot number covers the body and the hardware.",
+    ],
+    result: [
+      "Incoming rejects for pin position fell from 3.1% to 0.4%.",
+      "Inserts proud of the face went from 1.4% to zero across three lots, 600 units.",
+      "The first article now carries one CMM report for the assembly.",
+    ],
+  },
+];
+
+const blocks = [
+  ["Industry", "industry"],
+  ["Challenge", "challenge"],
+  ["What we did", "did"],
+  ["Result", "result"],
+] as const;
+---
+
+<Layout
+  title="Cases — NORDFORM PRECISION"
+  description="Three jobs: an automotive sensor housing, stainless conveyor guards, and a laboratory pin-block assembly. Measured scrap and lead time."
+>
+  <Section class="border-b border-line">
+    <Container>
+      <h1 class={heading}>Cases</h1>
+      <p class="mt-6">
+        Three jobs are written the way we talk to a buyer. The company is described by industry and country. We do not
+        publish the name. Each note has the same four parts: the industry, the problem on the drawing, what changed on
+        our floor, and the number we measured after the change.
+      </p>
+      <p class="mt-6">
+        The tolerances below are the ones on those prints. A machined feature on a new drawing is still quoted at
+        ±0.005 mm unless the print is tighter, and a tighter call is flagged before the price goes out. Lead times
+        match the rest of the plant: 15 production days on a new part, 10 on a released repeat.
+      </p>
+    </Container>
+  </Section>
+
+  {
+    cases.map((item, index) => (
+      <Section class="reveal border-b border-line">
+        <Container>
+          <article>
+            <h2 class={heading}>{item.title}</h2>
+            <p class="mt-6">{item.who}</p>
+            <Image
+              src={item.image}
+              alt={item.alt}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 1024px) 46vw, 100vw"
+              format="webp"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+              decoding={index === 0 ? "sync" : "async"}
+              priority={index === 0}
+              class="mt-10 block h-auto w-full max-w-xl"
+            />
+            {blocks.map(([label, key]) => (
+              <div class="mt-10">
+                <h3 class={subhead}>{label}</h3>
+                {item[key].map((sentence) => (
+                  <p class="mt-3">{sentence}</p>
+                ))}
+              </div>
+            ))}
+          </article>
+        </Container>
+      </Section>
+    ))
+  }
+
+  <Section class="reveal">
+    <Container>
+      <h2 class={heading}>Send a similar print.</h2>
+      <p class="mt-6">
+        If the part is a housing, a formed guard, or a small assembly, send the STEP file, the PDF, and the yearly
+        quantity. The reply names the route, the tolerance we will hold, and the ship week. We ask before we price when
+        a datum or a finish is missing.
+      </p>
+      <a href="/contact" class:list={[buttonSolid, "mt-8"]}>Request a quote</a>
+    </Container>
+  </Section>
+</Layout>
